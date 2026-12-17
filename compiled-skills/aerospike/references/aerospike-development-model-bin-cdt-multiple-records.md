@@ -22,6 +22,7 @@ Bins are cheap to address individually; CDTs add path operations and size but av
 
 - **One PK + flat bins** when the happy path is one get/put or one `operate` over known bin names
 - **CDT `operate`** on a **nested path** when updates are **partial** and colocated with the same key
+- A vector bin for an embedding on Database 8.2.1 and later; an embedding previously modeled as a List of floats should use a vector bin on 8.2.1, per [model-vector-bins.md](aerospike-development-model-vector-bins.md)
 - **Extra records** keyed by a **natural access path** (for example `user:orders:<id>`) when paths split cleanly and you can **batch** or index only what queries need; pair with [query-sindex-by-access-path.md](aerospike-development-query-sindex-by-access-path.md) for predicate-driven indexes
 
 **Avoid**
@@ -34,4 +35,5 @@ Bins are cheap to address individually; CDTs add path operations and size but av
 
 - [cdt-nested-collections.md](aerospike-development-cdt-nested-collections.md) (context, ordering, path expressions)
 - [model-record-size-hardware-efficiency.md](aerospike-development-model-record-size-hardware-efficiency.md)
+- [model-vector-bins.md](aerospike-development-model-vector-bins.md) (embeddings)
 - [query-secondary-index-discipline.md](aerospike-development-query-secondary-index-discipline.md) (if secondary lookups drive the split)
