@@ -59,6 +59,9 @@ def test_a_dangling_colon_is_a_defect(compiler):
     policy-write-commit-level read before it was rewritten.
     """
     skill = skillsrc.load_skill(REPO_ROOT / "skills" / "aerospike-development")
+    # The skill itself ships bare, where no Rule sentence reaches tier 1 and so
+    # none can dangle. Pin the density this check exists for.
+    skill.skill_md_meta.setdefault("metadata", {})["density"] = "imperative"
     broken = skillsrc.RefFile(
         name="synthetic-dangling.md",
         prefix="synthetic",
