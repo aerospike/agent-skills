@@ -4,56 +4,60 @@ Related rules: [single-record-operations.md](../references/single-record-operati
 
 **All languages.** The linked documentation page carries this in tabbed examples, in the canonical tab order: **Java SDK, Python SDK, Rust, C#, Go, Node.js, C, Java (legacy), Python (legacy)**. Java, Python and C are on essentially every page, with Go, C# and Node.js close behind; **Java SDK, Python SDK and Rust are still rolling out** and are present on a minority of pages today. The snippets below are one or two languages for orientation — the documentation is the complete set, and the client's own repository is authoritative for its API surface ([client-source-of-truth.md](../references/client-source-of-truth.md)).
 
-Aerospike publishes **full runnable Create/Read samples** on each language page (ufodata-style tutorials with GeoJSON, policies, etc.). **Do not duplicate** those long listings here—use the links below. The **minimal Python and Java** snippets only show connect → put → get shape.
+Aerospike publishes **full runnable Create/Read samples** for each client. **Do not duplicate** those long listings here—use the links below. The **minimal Python SDK and Java SDK** snippets only show connect → put → get shape.
 
-**Official guides (Create + Read — use each page’s Code block for the full program):**
+**Official guides (Create + Read — use each page's complete example or Code block for the full program):**
 
-| Language | Create | Read |
+| Client | Create | Read |
 |----------|--------|------|
-| Java | [Create](https://aerospike.com/docs/develop/client/java/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/java/usage/atomic/read#code-block) |
-| Python | [Create](https://aerospike.com/docs/develop/client/python/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/python/usage/atomic/read#code-block) |
+| Java SDK, Python SDK | [Create](https://aerospike.com/docs/develop/client/sdk/usage/create#complete-example) | [Read](https://aerospike.com/docs/develop/client/sdk/usage/read#complete-example) |
 | Go | [Create](https://aerospike.com/docs/develop/client/go/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/go/usage/atomic/read#code-block) |
 | Node.js | [Create](https://aerospike.com/docs/develop/client/node/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/node/usage/atomic/read#code-block) |
 | C# | [Create](https://aerospike.com/docs/develop/client/csharp/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/csharp/usage/atomic/read#code-block) |
 | Rust | [Create](https://aerospike.com/docs/develop/client/rust/usage/atomic/create) | [Read](https://aerospike.com/docs/develop/client/rust/usage/atomic/read) |
+| Java (legacy) | [Create](https://aerospike.com/docs/develop/client/java/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/java/usage/atomic/read#code-block) |
+| Python (legacy) | [Create](https://aerospike.com/docs/develop/client/python/usage/atomic/create#code-block) | [Read](https://aerospike.com/docs/develop/client/python/usage/atomic/read#code-block) |
 
 ## Minimal examples
 
 Full runnable samples live on each linked page.
 
-### Python
+### Python SDK
 
 ```python
-import aerospike
+from aerospike_sdk import Behavior, DataSet
+from aerospike_sdk.sync import ClusterDefinition
 
-config = {"hosts": [("127.0.0.1", 3000)]}
-client = aerospike.client(config).connect()
+with ClusterDefinition("127.0.0.1", 3000).connect() as cluster:
+    session = cluster.create_session(Behavior.DEFAULT)
+    key = DataSet.of("test", "demo").id("user-1")
 
-key = ("test", "demo", "user-1")
-client.put(key, {"name": "Ada", "score": 42})
-_, _, bins = client.get(key)
-print(bins)
-
-client.close()
+    session.upsert(key).put({"name": "Ada", "score": 42}).execute()
+    record = session.query(key).execute().first_or_raise().record_or_raise()
+    print(record.bins)
 ```
 
-### Java
+### Java SDK
 
 ```java
-import com.aerospike.client.AerospikeClient;
-import com.aerospike.client.Bin;
-import com.aerospike.client.Key;
-import com.aerospike.client.Record;
+import com.aerospike.client.sdk.Cluster;
+import com.aerospike.client.sdk.ClusterDefinition;
+import com.aerospike.client.sdk.DataSet;
+import com.aerospike.client.sdk.Key;
+import com.aerospike.client.sdk.Record;
+import com.aerospike.client.sdk.Session;
+import com.aerospike.client.sdk.policy.Behavior;
 
-AerospikeClient client = new AerospikeClient("127.0.0.1", 3000);
-try {
-    Key key = new Key("test", "demo", "user-1");
-    client.put(null, key, new Bin("name", "Ada"), new Bin("score", 42));
-    Record record = client.get(null, key);
+try (Cluster cluster = new ClusterDefinition("127.0.0.1", 3000).connect()) {
+    Session session = cluster.createSession(Behavior.DEFAULT);
+    Key key = DataSet.of("test", "demo").id("user-1");
+
+    session.upsert(key).bin("name").setTo("Ada").bin("score").setTo(42).execute();
+    Record record = session.query(key).execute().getFirstRecord();
     System.out.println(record.bins);
-} finally {
-    client.close();
 }
 ```
 
-Hubs: [Python client](https://aerospike.com/docs/develop/client/python) · [Java client](https://aerospike.com/docs/develop/client/java).
+Import `Record` explicitly: a wildcard import of `com.aerospike.client.sdk.*` makes it ambiguous with `java.lang.Record`.
+
+Hubs: [Developer SDK](https://aerospike.com/docs/develop/client/sdk/) · [Java (legacy)](https://aerospike.com/docs/develop/client/java) · [Python (legacy)](https://aerospike.com/docs/develop/client/python).

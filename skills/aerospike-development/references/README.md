@@ -6,14 +6,14 @@
 
 | File | Topic |
 |------|--------|
-| [cdt-list-append.md](../examples/cdt-list-append.md) | CDT list append (Java) |
-| [cdt-map-nested-vehicles.md](../examples/cdt-map-nested-vehicles.md) | Nested maps / vehicles (Java + Python) |
-| [client-singleton.md](../examples/client-singleton.md) | Singleton client (Python) |
-| [policy-explicit-defaults.md](../examples/policy-explicit-defaults.md) | Policy defaults (Python) |
+| [cdt-list-append.md](../examples/cdt-list-append.md) | CDT list append (Java SDK) |
+| [cdt-map-nested-vehicles.md](../examples/cdt-map-nested-vehicles.md) | Nested maps / vehicles (Java SDK + Python SDK) |
+| [client-singleton.md](../examples/client-singleton.md) | Singleton cluster (Python SDK) |
+| [policy-explicit-defaults.md](../examples/policy-explicit-defaults.md) | Defaults in a derived behavior (Python SDK) |
 | [batch-read-by-keys.md](../examples/batch-read-by-keys.md) | Batch reads (conceptual) |
-| [single-put-get.md](../examples/single-put-get.md) | Create/Read **links** + minimal Python/Java |
-| [batch-official-links.md](../examples/batch-official-links.md) | Batch **links** + minimal Python/Java |
-| [operate-mixed-read-write.md](../examples/operate-mixed-read-write.md) | `operate` mixed R/W (Java) |
+| [single-put-get.md](../examples/single-put-get.md) | Create/Read **links** + minimal Python SDK/Java SDK |
+| [batch-official-links.md](../examples/batch-official-links.md) | Batch **links** + minimal Python SDK/Java SDK |
+| [operate-mixed-read-write.md](../examples/operate-mixed-read-write.md) | `operate` mixed R/W (Java SDK) |
 
 TOC: [examples.md](../examples.md).
 

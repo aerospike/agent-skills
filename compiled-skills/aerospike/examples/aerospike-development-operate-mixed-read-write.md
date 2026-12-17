@@ -8,34 +8,42 @@ Related rules: [operate-record-lock-read-write.md](../references/aerospike-devel
 
 **Scenario:** Increment a counter, append to a string, then **read back** the updated bins in **one** `operate` call (same record lock, one round trip).
 
+Java SDK:
+
 ```java
-import com.aerospike.client.AerospikeClient;
-import com.aerospike.client.Bin;
-import com.aerospike.client.Key;
-import com.aerospike.client.Operation;
-import com.aerospike.client.Record;
+import com.aerospike.client.sdk.Cluster;
+import com.aerospike.client.sdk.ClusterDefinition;
+import com.aerospike.client.sdk.DataSet;
+import com.aerospike.client.sdk.Key;
+import com.aerospike.client.sdk.Record;
+import com.aerospike.client.sdk.Session;
+import com.aerospike.client.sdk.policy.Behavior;
 
-AerospikeClient client = new AerospikeClient("127.0.0.1", 3000);
-Key key = new Key("test", "demo", "op-example");
+try (Cluster cluster = new ClusterDefinition("127.0.0.1", 3000).connect()) {
+    Session session = cluster.createSession(Behavior.DEFAULT);
+    Key key = DataSet.of("test", "demo").id("op-example");
 
-client.put(null, key,
-    new Bin("name", "J. Smith"),
-    new Bin("visits", 1));
+    session.upsert(key)
+        .bin("name").setTo("J. Smith")
+        .bin("visits").setTo(1)
+        .execute();
 
-Record record = client.operate(null, key,
-    Operation.add(new Bin("visits", 1)),
-    Operation.append(new Bin("name", " Jr.")),
-    Operation.get("visits"),
-    Operation.get("name"));
+    // One operate command; each operation's result is read by its position.
+    Record record = session.update(key)
+        .bin("visits").add(1)         // op 0, write
+        .bin("name").append(" Jr.")   // op 1, write
+        .bin("visits").get()          // op 2
+        .bin("name").get()            // op 3
+        .execute()
+        .getFirstRecord();
 
-System.out.format("visits: %s%n", record.bins.get("visits"));
-System.out.format("name: %s%n", record.bins.get("name"));
-
-client.close();
+    System.out.format("visits: %d%n", record.operationResult(2).getLong());
+    System.out.format("name: %s%n", record.operationResult(3).getString());
+}
 ```
 
-**Why:** Writes run first in the list; the `get` operations return the post-update values without a second network call.
+**Why:** The chained operations go to the server as one `operate` command and run in order, so the reads return the post-update values without a second network call.
 
-**Gotcha:** Do not combine bin-level updates with a **whole-record** read in the same `operate`. Use **explicit read ops per bin** (as in this example’s `Operation.get("visits")` and `Operation.get("name")`) instead of expecting one step to return the full record after a bin increment.
+**Gotcha:** A bin with both a write and a read in one command comes back as a list of per-operation results, so `record.getLong("visits")` fails; read each value by its operation index, as above. Do not combine bin-level updates with a **whole-record** read in the same `operate`; read each bin explicitly.
 
-**More:** [Execution trace](https://aerospike.com/docs/develop/learn/bin-operations/#how-operate-executes) (mixed five-op walkthrough) · [Python / Go / Node.js tabs](https://aerospike.com/docs/develop/learn/bin-operations/#code-example-of-the-operate-command) on the same page
+**More:** [Execution trace](https://aerospike.com/docs/develop/learn/bin-operations/#how-operate-executes) (mixed five-op walkthrough) · [Python SDK and other language tabs](https://aerospike.com/docs/develop/learn/bin-operations/#code-example-of-the-operate-command) on the same page

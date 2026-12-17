@@ -17,13 +17,13 @@ keys    = [ Key(ns, set, id1), Key(ns, set, id2), ... ]
 records = <your SDK's batch read>(keys)
 ```
 
-Method names and argument order differ by language—Python is `client.batch_read(keys)`
-returning a `BatchRecords`, Java is `client.get(batchPolicy, keys)` returning `Record[]`.
-Take the real signature from [batch-official-links.md](aerospike-development-batch-official-links.md) rather than this
-sketch.
+Method names and argument order differ by client. The Java SDK and Python SDK pass the keys to
+`session.query(...)` and return a stream with one result per key, leaving out keys with no record
+unless the query includes missing keys. Take the real signature from
+[batch-official-links.md](aerospike-development-batch-official-links.md) rather than this sketch.
 
 Handle **per-key errors** in the result structure your client returns (not all languages surface failures the same way).
 
 **Why:** Batch parallelizes work across the cluster for the key set and reduces client/server chatty patterns.
 
-**Language entry points:** [Java](https://aerospike.com/docs/develop/client/java) · [Go](https://aerospike.com/docs/develop/client/go) · [Python](https://aerospike.com/docs/develop/client/python) · [Node.js](https://aerospike.com/docs/develop/client/node) · [C#](https://aerospike.com/docs/develop/client/csharp)
+**Language entry points:** [Java SDK and Python SDK](https://aerospike.com/docs/develop/client/sdk/) · [Go](https://aerospike.com/docs/develop/client/go) · [Node.js](https://aerospike.com/docs/develop/client/node) · [C#](https://aerospike.com/docs/develop/client/csharp) · [Java (legacy)](https://aerospike.com/docs/develop/client/java) · [Python (legacy)](https://aerospike.com/docs/develop/client/python)
