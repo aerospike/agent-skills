@@ -83,7 +83,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - batch- -> Many primary-key reads/writes; one key per batch entry, coalesce, batch operate
 - operate- -> operate: one record lock, mixed read/write, atomic multi-bin updates
 - single- -> Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE)
-- model- -> Namespace and set boundaries; flat bins vs CDTs vs multiple records; keys, denormalization, access paths; operate / batch / expressions; record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY
+- model- -> Namespace and set boundaries; flat bins vs CDTs vs multiple records; keys, denormalization, access paths; operate / batch / expressions; record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY; vector bins for embeddings
 - sec- -> TLS and access control on the client
 
 ### Worked examples
@@ -170,6 +170,8 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 #### model-namespace-set-boundaries — Draw namespace and set boundaries for retention, security, and operations [HIGH]
 
 #### model-record-size-hardware-efficiency — Size records for primary-index overhead and disk bandwidth [HIGH]
+
+#### model-vector-bins — Store embeddings in a vector bin on Database 8.2.1 and later [HIGH]
 
 ### sec-
 
