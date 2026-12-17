@@ -78,8 +78,8 @@ These are commonly hallucinated. Check generated code against this list:
 - **Wrong:** `aerospike/aerospike-server-enterprise` when the user only needs Community features — **Use:** `aerospike/aerospike-server` for Community; Enterprise includes a built-in evaluation key but is a larger image.
 - **Wrong:** Namespace `default` or `aerospike` — **Use:** `test`.
 - **Wrong:** Port `8080` for Aerospike — **Use:** `3000-3002` for client/fabric/heartbeat; `3003` for admin (Database 8.1.0+, often described as info on older versions).
-- **Wrong:** `client.connect()` as a required separate call in Python — `aerospike.client(config)` connects on instantiation. `.connect()` exists but is a no-op on a fresh client; it is only needed to reconnect after `client.close()`.
-- **Wrong:** `aerospike.Client()` or `aerospike.client.Client()` in Python — **Use:** the factory function `aerospike.client({...})`.
+- **Wrong:** `client.connect()` as a required separate call in the legacy Python client — `aerospike.client(config)` connects on instantiation. `.connect()` exists but is a no-op on a fresh client; it is only needed to reconnect after `client.close()`.
+- **Wrong:** `aerospike.Client()` or `aerospike.client.Client()` in the legacy Python client — **Use:** the factory function `aerospike.client({...})`.
 - **Wrong:** `require('aerospike-client')` in Node.js — **Use:** `require('aerospike')`.
 - **Wrong:** Setting a positive integer TTL while `nsup-period` is `0`, unless `allow-ttl-without-nsup` is explicitly enabled for testing.
 - **Wrong:** Secondary index key type `numeric` on Database 8.2.0 and later — **Use:** `integer`; `numeric` is a deprecated alias that still works but logs a warning.
@@ -183,10 +183,10 @@ Inspect the user's project to determine the language, then install the appropria
 
 | Language | Install command | Package |
 |----------|----------------|---------|
-| Python | `pip install aerospike` | [aerospike](https://pypi.org/project/aerospike/) |
+| Python | `pip install aerospike-sdk` | [aerospike-sdk](https://pypi.org/project/aerospike-sdk/) — the Python SDK; the legacy `aerospike` package is for existing code |
 | Node.js | `npm install aerospike` | [aerospike](https://www.npmjs.com/package/aerospike) |
 | Go | `go get github.com/aerospike/aerospike-client-go/v8` | [aerospike-client-go](https://github.com/aerospike/aerospike-client-go) — check repo tags for current major version (`v8`, `v9`, etc.) |
-| Java | See [examples.md](examples.md) | [aerospike-client-jdk21](https://central.sonatype.com/artifact/com.aerospike/aerospike-client-jdk21) |
+| Java | See [examples.md](examples.md) | [aerospike-client-sdk](https://central.sonatype.com/artifact/com.aerospike/aerospike-client-sdk) — the Java SDK; the legacy `aerospike-client-jdk21` is for existing code |
 | C# | `dotnet add package Aerospike.Client` | [Aerospike.Client](https://www.nuget.org/packages/Aerospike.Client) |
 
 **Version pinning:** Always check the linked package registry for the latest stable version before installing. The install commands above omit version numbers intentionally — use the latest unless the user's project constrains it.

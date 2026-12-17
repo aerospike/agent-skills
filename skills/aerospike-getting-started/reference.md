@@ -109,10 +109,10 @@ Some Aerospike client SDKs include native (C/C++) extensions and have platform-s
 
 | SDK | Native extension? | Requirements | Common failure |
 |-----|-------------------|-------------|----------------|
-| **Python** | Yes (C client) | Prebuilt wheels available for macOS, Linux, and Windows (x64). A C compiler is only needed when building from source. Supports Python 3.10+. | `error: command 'gcc' failed` → building from source; install build tools and Python dev headers, or use `pip install aerospike` on a supported platform for a prebuilt wheel. |
+| **Python** | Yes (`aerospike-native`, installed with it) | Python SDK `aerospike-sdk`: Python 3.11+, with prebuilt wheels for Linux, macOS and Windows. The legacy `aerospike` package (Python 3.10+, C client) is for existing code. | `No matching distribution found for aerospike-sdk` → Python older than 3.11. For the legacy package, `error: command 'gcc' failed` means a source build; install build tools and Python dev headers. |
 | **Node.js** | Yes (C client via node-gyp) | Requires `node-gyp` build toolchain: C/C++ compiler, Python 3, `make`. On macOS, run `xcode-select --install`. On Windows, use WSL2 or install windows-build-tools. Install docs list Node.js `25`, `24` (LTS), `22` (LTS), and `20` (LTS) as compatible. | `gyp ERR! build error` → install documented prerequisites: `sudo apt install build-essential python3` (Linux) or `xcode-select --install` (macOS). If npm falls back to a source build, confirm a documented compatible Node.js version and toolchain. |
 | **Go** | No (pure Go) | No special build dependencies. | Connection refused → container not running or wrong port. |
-| **Java** | No (pure Java) | JDK 8+ (`aerospike-client-jdk8` for JDK 8-20, `aerospike-client-jdk21` for JDK 21+). | ClassNotFoundException → wrong artifact for the JDK version. |
+| **Java** | No (pure Java) | Java SDK `com.aerospike:aerospike-client-sdk`: JDK 21+. The legacy client (`aerospike-client-jdk8` for JDK 8-20, `aerospike-client-jdk21` for JDK 21+) is for existing code. | `UnsupportedClassVersionError` → JDK older than 21 for the Java SDK. `reference to Record is ambiguous` → wildcard import; import `Record` explicitly. |
 | **C#** | No (managed .NET) | .NET 8.0+ (NuGet v8.2.0+ dropped .NET 6). | Connection refused → container not running or wrong port. |
 
 ### General troubleshooting

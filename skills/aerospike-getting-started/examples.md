@@ -4,31 +4,30 @@ Companion to the getting started skill ([SKILL.md](SKILL.md)). Copy and adapt na
 
 ## Python
 
+Python SDK (`pip install aerospike-sdk`, Python 3.11+), preferred over the legacy `aerospike` package for full API access and better performance. This uses the SDK's synchronous API; the same chain works with `await` after importing `ClusterDefinition` from `aerospike_sdk` and connecting with `async with`.
+
 ```python
-import aerospike
-from aerospike import exception as ex
+from aerospike_sdk import AerospikeError, Behavior, DataSet
+from aerospike_sdk.sync import ClusterDefinition
 
-config = {"hosts": [("127.0.0.1", 3000)]}
-client = aerospike.client(config)
 
-namespace = "test"
-set_name = "demo"
+def main():
+    with ClusterDefinition("127.0.0.1", 3000).connect() as cluster:
+        session = cluster.create_session(Behavior.DEFAULT)
+        demo = DataSet.of("test", "demo")
+        key = demo.id("user:1")
 
-write_policy = {"total_timeout": 5000}
-key = (namespace, set_name, "user:1")
-bins = {"name": "Alice", "age": 30}
+        try:
+            session.upsert(key).put({"name": "Alice", "age": 30}).execute()
+            print("Write OK")
 
-try:
-    client.put(key, bins, policy=write_policy)
-    print("Write OK")
+            record = session.query(key).execute().first_or_raise().record_or_raise()
+            print(f"Read OK: {record.bins}")
+        except AerospikeError as e:
+            print(f"Error: {e}")
 
-    read_policy = {"total_timeout": 5000}
-    _, _, record = client.get(key, policy=read_policy)
-    print(f"Read OK: {record}")
-except ex.AerospikeError as e:
-    print(f"Error: {e}")
-finally:
-    client.close()
+
+main()
 ```
 
 ## Node.js
@@ -115,49 +114,45 @@ func main() {
 
 ## Java
 
-Maven dependency — check [Maven Central](https://central.sonatype.com/artifact/com.aerospike/aerospike-client-jdk21) for the latest version:
+Java SDK (Java 21+), preferred over the legacy Java client for full API access and better performance. Maven dependency — check [Maven Central](https://central.sonatype.com/artifact/com.aerospike/aerospike-client-sdk) for the latest version:
 
 ```xml
 <dependency>
     <groupId>com.aerospike</groupId>
-    <artifactId>aerospike-client-jdk21</artifactId>
+    <artifactId>aerospike-client-sdk</artifactId>
     <version>X.Y.Z</version> <!-- Replace with actual latest version from Maven Central -->
 </dependency>
 ```
 
-For JDK 8-20, use artifact `aerospike-client-jdk8` instead.
+Import `Record` explicitly: a wildcard import of `com.aerospike.client.sdk.*` makes `Record` ambiguous with `java.lang.Record`, and `Behavior` lives in `com.aerospike.client.sdk.policy`.
 
 ```java
-import com.aerospike.client.*;
-import com.aerospike.client.policy.*;
+import com.aerospike.client.sdk.AerospikeException;
+import com.aerospike.client.sdk.Cluster;
+import com.aerospike.client.sdk.ClusterDefinition;
+import com.aerospike.client.sdk.DataSet;
+import com.aerospike.client.sdk.Record;
+import com.aerospike.client.sdk.Session;
+import com.aerospike.client.sdk.policy.Behavior;
 
 public class AerospikeDemo {
     public static void main(String[] args) {
-        AerospikeClient client = new AerospikeClient("127.0.0.1", 3000);
+        try (Cluster cluster = new ClusterDefinition("127.0.0.1", 3000).connect()) {
+            Session session = cluster.createSession(Behavior.DEFAULT);
+            DataSet demo = DataSet.of("test", "demo");
 
-        String namespace = "test";
-        String set = "demo";
-
-        WritePolicy wp = new WritePolicy();
-        wp.totalTimeout = 5000;
-
-        Key key = new Key(namespace, set, "user:1");
-        Bin name = new Bin("name", "Alice");
-        Bin age = new Bin("age", 30);
-
-        try {
-            client.put(wp, key, name, age);
+            session.upsert(demo.id("user:1"))
+                .bin("name").setTo("Alice")
+                .bin("age").setTo(30)
+                .execute();
             System.out.println("Write OK");
 
-            Policy rp = new Policy();
-            rp.totalTimeout = 5000;
-
-            Record record = client.get(rp, key);
+            Record record = session.query(demo.id("user:1"))
+                .execute()
+                .getFirstRecord();
             System.out.println("Read OK: " + record.bins);
         } catch (AerospikeException e) {
             e.printStackTrace();
-        } finally {
-            client.close();
         }
     }
 }

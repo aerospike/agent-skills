@@ -34,8 +34,8 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - Wrong: aerospike/aerospike-server-enterprise when the user only needs Community features — Use: aerospike/aerospike-server for Community; Enterprise includes a built-in evaluation key but is a larger image.
 - Wrong: Namespace default or aerospike — Use: test.
 - Wrong: Port 8080 for Aerospike — Use: 3000-3002 for client/fabric/heartbeat; 3003 for admin (Database 8.1.0+, often described as info on older versions).
-- Wrong: client.connect() as a required separate call in Python — aerospike.client(config) connects on instantiation. .connect() exists but is a no-op on a fresh client; it is only needed to reconnect after client.close().
-- Wrong: aerospike.Client() or aerospike.client.Client() in Python — Use: the factory function aerospike.client({...}).
+- Wrong: client.connect() as a required separate call in the legacy Python client — aerospike.client(config) connects on instantiation. .connect() exists but is a no-op on a fresh client; it is only needed to reconnect after client.close().
+- Wrong: aerospike.Client() or aerospike.client.Client() in the legacy Python client — Use: the factory function aerospike.client({...}).
 - Wrong: require('aerospike-client') in Node.js — Use: require('aerospike').
 - Wrong: Setting a positive integer TTL while nsup-period is 0, unless allow-ttl-without-nsup is explicitly enabled for testing.
 - Wrong: Secondary index key type numeric on Database 8.2.0 and later — Use: integer; numeric is a deprecated alias that still works but logs a warning.
