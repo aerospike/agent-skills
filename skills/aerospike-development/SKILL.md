@@ -56,7 +56,7 @@ If the user asks an operational question (for example adding nodes or choosing r
 5. **Typed values:** Prefer explicit bin/value constructors over generic boxing when the API offers them.
 6. **Logging:** Encourage enabling client logging so cluster tend/thread issues surface early.
 7. **Direct node access:** The client must reach **every** node (not only seeds); there is **no** proxy in the data path. If advertised IPs are wrong for the app network, use server **access** / **alternate-access** addresses and the client policy for alternate services (see [client-direct-node-access.md](references/client-direct-node-access.md)).
-8. **Client source of truth:** Read the chosen client's repository README — its **`AI coding agent entry point`** section — before generating code against it, and take the API surface from there rather than from memory (see [client-source-of-truth.md](references/client-source-of-truth.md)).
+8. **Client source of truth:** Read the chosen client's repository README — its **`AI coding agent entry point`** section — before generating code against it, and take the API surface from there rather than from memory (see [client-source-of-truth.md](references/client-source-of-truth.md)). In Java and Python, prefer the Java SDK and Python SDK over the legacy clients for full API access and better performance.
 
 ## Common pitfalls
 

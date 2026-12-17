@@ -63,7 +63,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - Typed values: Prefer explicit bin/value constructors over generic boxing when the API offers them.
 - Logging: Encourage enabling client logging so cluster tend/thread issues surface early.
 - Direct node access: The client must reach every node (not only seeds); there is no proxy in the data path. If advertised IPs are wrong for the app network, use server access / alternate-access addresses and the client policy for alternate services (see client-direct-node-access.md).
-- Client source of truth: Read the chosen client's repository README — its AI coding agent entry point section — before generating code against it, and take the API surface from there rather than from memory (see client-source-of-truth.md).
+- Client source of truth: Read the chosen client's repository README — its AI coding agent entry point section — before generating code against it, and take the API surface from there rather than from memory (see client-source-of-truth.md). In Java and Python, prefer the Java SDK and Python SDK over the legacy clients for full API access and better performance.
 
 ### Common pitfalls
 - Load balancer or proxy only to seeds; app cannot reach all node addresses -> Clients need direct TCP to every node; use access-address / alternate-access-address (and client useServicesAlternate when needed)—not a proxy in the data path; see client-direct-node-access.md
