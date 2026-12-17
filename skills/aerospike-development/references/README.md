@@ -32,8 +32,8 @@ TOC: [examples.md](../examples.md).
 | `client-` | Singleton client, pools, warmup, tend, error-rate backoff, direct node reachability |
 | `policy-` | Policies: timeouts/retries, client defaults, replica & read modes, sendKey, commit level, generation/CAS, replace |
 | `cdt-` | Lists/maps, nesting, bounded growth, server-side collection ops |
-| `expr-` | Filter and operation expressions; compute-to-data; vector distance |
-| `query-` | Queries, secondary indexes, cardinality, index choices from access paths, Top-K ranking |
+| `expr-` | Filter and operation expressions; compute-to-data; AEL text; vector distance |
+| `query-` | Queries, secondary indexes, cardinality, index choices from access paths, SDK query optimizer, Top-K ranking |
 | `batch-` | Batch reads/writes across keys; dedupe keys, `operate` per key |
 | `operate-` | `operate`: record lock, mixed read/write, bin-level atomicity |
 | `single-` | Single-record CRUD, TTL/void-time, NSUP/default-ttl, delete, durable deletes (EE) |
@@ -87,10 +87,12 @@ TOC: [examples.md](../examples.md).
 ### expr-
 
 - [expr-compute-to-data.md](expr-compute-to-data.md)
+- [expr-ael-text.md](expr-ael-text.md)
 - [expr-vector-distance.md](expr-vector-distance.md)
 
 ### query-
 
+- [query-optimizer-index-selection.md](query-optimizer-index-selection.md)
 - [query-secondary-index-discipline.md](query-secondary-index-discipline.md)
 - [query-sindex-by-access-path.md](query-sindex-by-access-path.md)
 - [query-top-k-ranking.md](query-top-k-ranking.md)

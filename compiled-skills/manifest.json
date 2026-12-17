@@ -7,7 +7,7 @@
     "skills/aerospike-data-modeling"
   ],
   "files": {
-    "compiled-skills/aerospike/SKILL.md": 19328,
+    "compiled-skills/aerospike/SKILL.md": 19584,
     "compiled-skills/aerospike/examples/aerospike-development-batch-official-links.md": 2815,
     "compiled-skills/aerospike/examples/aerospike-development-batch-read-by-keys.md": 2402,
     "compiled-skills/aerospike/examples/aerospike-development-cdt-list-append.md": 2317,
@@ -31,6 +31,7 @@
     "compiled-skills/aerospike/references/aerospike-development-client-pools-warmup.md": 4669,
     "compiled-skills/aerospike/references/aerospike-development-client-singleton.md": 1584,
     "compiled-skills/aerospike/references/aerospike-development-client-source-of-truth.md": 3916,
+    "compiled-skills/aerospike/references/aerospike-development-expr-ael-text.md": 5112,
     "compiled-skills/aerospike/references/aerospike-development-expr-compute-to-data.md": 4996,
     "compiled-skills/aerospike/references/aerospike-development-expr-vector-distance.md": 5261,
     "compiled-skills/aerospike/references/aerospike-development-model-access-paths-denormalization.md": 1516,
@@ -49,6 +50,7 @@
     "compiled-skills/aerospike/references/aerospike-development-policy-reuse-timeouts-retries.md": 6903,
     "compiled-skills/aerospike/references/aerospike-development-policy-send-key.md": 2175,
     "compiled-skills/aerospike/references/aerospike-development-policy-write-commit-level.md": 2575,
+    "compiled-skills/aerospike/references/aerospike-development-query-optimizer-index-selection.md": 5177,
     "compiled-skills/aerospike/references/aerospike-development-query-secondary-index-discipline.md": 1714,
     "compiled-skills/aerospike/references/aerospike-development-query-sindex-by-access-path.md": 2590,
     "compiled-skills/aerospike/references/aerospike-development-query-top-k-ranking.md": 5461,

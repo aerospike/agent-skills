@@ -80,8 +80,8 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - client- -> Connection lifecycle, pools, warmup, tend, error-rate backoff, direct node reachability
 - policy- -> Timeouts/retries, client-level defaults, replica & AP/SC read modes, sendKey, commit level, generation/CAS, replace
 - cdt- -> Lists/maps, nesting (K-order, context), growth limits, server-side collection ops
-- expr- -> Filter/operation/path expressions vs heavier alternatives; vector distance for similarity
-- query- -> Secondary indexes, cardinality/cost, and deriving index needs from access paths; Top-K ranking
+- expr- -> Filter/operation/path expressions vs heavier alternatives; AEL text; vector distance for similarity
+- query- -> SDK query optimizer; secondary indexes, cardinality/cost, and deriving index needs from access paths; Top-K ranking
 - batch- -> Many primary-key reads/writes; one key per batch entry, coalesce, batch operate
 - operate- -> operate: one record lock, mixed read/write, atomic multi-bin updates
 - single- -> Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE)
@@ -131,11 +131,15 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 
 ### expr-
 
+#### expr-ael-text — Write AEL with matching literal types, presence checks and bound values [HIGH]
+
 #### expr-compute-to-data — Use filter and operation expressions for compute-to-data [HIGH]
 
 #### expr-vector-distance — Compute vector similarity on the server with a distance expression [HIGH]
 
 ### query-
+
+#### query-optimizer-index-selection — Write SDK query filters an index can serve, and refuse silent full scans [HIGH]
 
 #### query-secondary-index-discipline — Design secondary indexes for query paths—not for every column [HIGH]
 
