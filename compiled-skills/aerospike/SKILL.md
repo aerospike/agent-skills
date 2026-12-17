@@ -78,7 +78,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - client- -> Connection lifecycle, pools, warmup, tend, error-rate backoff, direct node reachability
 - policy- -> Timeouts/retries, client-level defaults, replica & AP/SC read modes, sendKey, commit level, generation/CAS, replace
 - cdt- -> Lists/maps, nesting (K-order, context), growth limits, server-side collection ops
-- expr- -> Filter/operation/path expressions vs heavier alternatives
+- expr- -> Filter/operation/path expressions vs heavier alternatives; vector distance for similarity
 - query- -> Secondary indexes, cardinality/cost, and deriving index needs from access paths
 - batch- -> Many primary-key reads/writes; one key per batch entry, coalesce, batch operate
 - operate- -> operate: one record lock, mixed read/write, atomic multi-bin updates
@@ -130,6 +130,8 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 ### expr-
 
 #### expr-compute-to-data — Use filter and operation expressions for compute-to-data [HIGH]
+
+#### expr-vector-distance — Compute vector similarity on the server with a distance expression [HIGH]
 
 ### query-
 

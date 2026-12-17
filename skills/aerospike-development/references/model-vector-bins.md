@@ -44,6 +44,7 @@ A distance expression compares the stored vector against a query vector of the s
 
 **See also**
 
+- [expr-vector-distance.md](expr-vector-distance.md) (scoring a vector bin)
 - [model-bin-cdt-multiple-records.md](model-bin-cdt-multiple-records.md)
 - [model-record-size-hardware-efficiency.md](model-record-size-hardware-efficiency.md)
 - [cdt-nesting-depth-limit.md](cdt-nesting-depth-limit.md)

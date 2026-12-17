@@ -44,6 +44,7 @@ A distance expression compares the stored vector against a query vector of the s
 
 **See also**
 
+- [expr-vector-distance.md](aerospike-development-expr-vector-distance.md) (scoring a vector bin)
 - [model-bin-cdt-multiple-records.md](aerospike-development-model-bin-cdt-multiple-records.md)
 - [model-record-size-hardware-efficiency.md](aerospike-development-model-record-size-hardware-efficiency.md)
 - [cdt-nesting-depth-limit.md](aerospike-development-cdt-nesting-depth-limit.md)

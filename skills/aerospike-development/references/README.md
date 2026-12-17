@@ -32,7 +32,7 @@ TOC: [examples.md](../examples.md).
 | `client-` | Singleton client, pools, warmup, tend, error-rate backoff, direct node reachability |
 | `policy-` | Policies: timeouts/retries, client defaults, replica & read modes, sendKey, commit level, generation/CAS, replace |
 | `cdt-` | Lists/maps, nesting, bounded growth, server-side collection ops |
-| `expr-` | Filter and operation expressions; compute-to-data |
+| `expr-` | Filter and operation expressions; compute-to-data; vector distance |
 | `query-` | Queries, secondary indexes, cardinality, index choices from access paths |
 | `batch-` | Batch reads/writes across keys; dedupe keys, `operate` per key |
 | `operate-` | `operate`: record lock, mixed read/write, bin-level atomicity |
@@ -87,6 +87,7 @@ TOC: [examples.md](../examples.md).
 ### expr-
 
 - [expr-compute-to-data.md](expr-compute-to-data.md)
+- [expr-vector-distance.md](expr-vector-distance.md)
 
 ### query-
 
