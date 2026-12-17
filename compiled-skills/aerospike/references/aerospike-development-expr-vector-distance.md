@@ -32,7 +32,7 @@ By default the server accumulates float16, int32 and float32 distances in 32-bit
 - `DOT_PRODUCT` for embeddings normalized to unit length, and `COSINE_SIMILARITY` only when they are not
 - A filter expression comparing the distance with a threshold when the question is which records are close enough
 - A read expression that returns the distance under a response-only name, on a point read, a batch or a query projection, when the caller needs the score; read the distance, not the vector bin
-- Eval-no-fail on that read expression when a record with a missing or mismatched vector should come back without a score, ranking last in a Top-K query, instead of being dropped or failing with error 26
+- Eval-no-fail on that read expression when a record with a missing or mismatched vector should come back without a score, ranking last in a Top-K query per [query-top-k-ranking.md](aerospike-development-query-top-k-ranking.md), instead of being dropped or failing with error 26
 - Narrowing candidates with a secondary index on another bin before the distance runs, per [query-secondary-index-discipline.md](aerospike-development-query-secondary-index-discipline.md); a distance filter alone evaluates every record in the set
 - Finishing the upgrade to 8.2.1 on every node before sending distance expressions, using the client's capability check for vector support where it has one
 
@@ -47,6 +47,7 @@ By default the server accumulates float16, int32 and float32 distances in 32-bit
 **See also**
 
 - [model-vector-bins.md](aerospike-development-model-vector-bins.md)
+- [query-top-k-ranking.md](aerospike-development-query-top-k-ranking.md)
 - [model-client-api-choice.md](aerospike-development-model-client-api-choice.md) (read and write expressions, and error 26)
 - [expr-compute-to-data.md](aerospike-development-expr-compute-to-data.md)
 - [query-secondary-index-discipline.md](aerospike-development-query-secondary-index-discipline.md)

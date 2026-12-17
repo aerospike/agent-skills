@@ -31,7 +31,7 @@ A distance expression compares the stored vector against a query vector of the s
 - One element type and one dimension count per bin across every record, matching the query vectors aimed at that bin
 - A new bin per embedding model, for example `emb_v2` beside `emb_v1` while re-embedding, then switching queries over and dropping the old bin
 - Several vector bins on one record (for example a title and a body embedding), or one record per chunk keyed by document and chunk ID, when several embeddings belong to one entity
-- Narrowing candidates with a secondary index or filter on another bin, then ranking them by distance, sized per [query-secondary-index-discipline.md](query-secondary-index-discipline.md)
+- Narrowing candidates with a secondary index or filter on another bin, sized per [query-secondary-index-discipline.md](query-secondary-index-discipline.md), then ranking them by distance with [query-top-k-ranking.md](query-top-k-ranking.md)
 
 **Avoid**
 
@@ -45,6 +45,7 @@ A distance expression compares the stored vector against a query vector of the s
 **See also**
 
 - [expr-vector-distance.md](expr-vector-distance.md) (scoring a vector bin)
+- [query-top-k-ranking.md](query-top-k-ranking.md) (nearest-neighbor queries)
 - [model-bin-cdt-multiple-records.md](model-bin-cdt-multiple-records.md)
 - [model-record-size-hardware-efficiency.md](model-record-size-hardware-efficiency.md)
 - [cdt-nesting-depth-limit.md](cdt-nesting-depth-limit.md)

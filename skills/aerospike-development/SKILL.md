@@ -82,7 +82,7 @@ Modular rules and example walkthroughs live under [`references/`](references/REA
 | `policy-` | Timeouts/retries, client-level defaults, replica & AP/SC read modes, sendKey, commit level, generation/CAS, replace |
 | `cdt-` | Lists/maps, nesting (K-order, context), growth limits, server-side collection ops |
 | `expr-` | Filter/operation/path expressions vs heavier alternatives; [vector distance](references/expr-vector-distance.md) for similarity |
-| `query-` | Secondary indexes, [cardinality/cost](references/query-secondary-index-discipline.md), and [deriving index needs from access paths](references/query-sindex-by-access-path.md) |
+| `query-` | Secondary indexes, [cardinality/cost](references/query-secondary-index-discipline.md), and [deriving index needs from access paths](references/query-sindex-by-access-path.md); [Top-K ranking](references/query-top-k-ranking.md) |
 | `batch-` | Many primary-key reads/writes; one key per batch entry, coalesce, batch `operate` |
 | `operate-` | `operate`: one record lock, mixed read/write, atomic multi-bin updates |
 | `single-` | Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE) |

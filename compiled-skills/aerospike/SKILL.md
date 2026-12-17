@@ -79,7 +79,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - policy- -> Timeouts/retries, client-level defaults, replica & AP/SC read modes, sendKey, commit level, generation/CAS, replace
 - cdt- -> Lists/maps, nesting (K-order, context), growth limits, server-side collection ops
 - expr- -> Filter/operation/path expressions vs heavier alternatives; vector distance for similarity
-- query- -> Secondary indexes, cardinality/cost, and deriving index needs from access paths
+- query- -> Secondary indexes, cardinality/cost, and deriving index needs from access paths; Top-K ranking
 - batch- -> Many primary-key reads/writes; one key per batch entry, coalesce, batch operate
 - operate- -> operate: one record lock, mixed read/write, atomic multi-bin updates
 - single- -> Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE)
@@ -138,6 +138,8 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 #### query-secondary-index-discipline — Design secondary indexes for query paths—not for every column [HIGH]
 
 #### query-sindex-by-access-path — Derive secondary index needs from read and write access paths [HIGH]
+
+#### query-top-k-ranking — Rank query results on the server with Top-K instead of sorting in the client [HIGH]
 
 ### batch-
 

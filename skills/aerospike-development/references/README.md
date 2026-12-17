@@ -33,7 +33,7 @@ TOC: [examples.md](../examples.md).
 | `policy-` | Policies: timeouts/retries, client defaults, replica & read modes, sendKey, commit level, generation/CAS, replace |
 | `cdt-` | Lists/maps, nesting, bounded growth, server-side collection ops |
 | `expr-` | Filter and operation expressions; compute-to-data; vector distance |
-| `query-` | Queries, secondary indexes, cardinality, index choices from access paths |
+| `query-` | Queries, secondary indexes, cardinality, index choices from access paths, Top-K ranking |
 | `batch-` | Batch reads/writes across keys; dedupe keys, `operate` per key |
 | `operate-` | `operate`: record lock, mixed read/write, bin-level atomicity |
 | `single-` | Single-record CRUD, TTL/void-time, NSUP/default-ttl, delete, durable deletes (EE) |
@@ -93,6 +93,7 @@ TOC: [examples.md](../examples.md).
 
 - [query-secondary-index-discipline.md](query-secondary-index-discipline.md)
 - [query-sindex-by-access-path.md](query-sindex-by-access-path.md)
+- [query-top-k-ranking.md](query-top-k-ranking.md)
 
 ### batch-
 
