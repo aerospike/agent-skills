@@ -13,6 +13,59 @@ than an API — see [What a version means here](#what-a-version-means-here).
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-17
+
+Brings the skill up to date with Aerospike Database 8.2.1, and with the Java SDK and
+Python SDK, which are now generally available. The skill prefers them over the legacy
+Java and Python clients, for full API access and better performance.
+
+### Added
+
+- **Vector bins.** Database 8.2.1 adds a native vector type for embeddings.
+  `references/aerospike-development-model-vector-bins.md` covers element types and
+  limits, whole-value writes, no nesting in a List or Map, and no secondary index. An
+  embedding previously modeled as a List of floats should use a vector bin on 8.2.1.
+- **Vector distance expressions**, in `references/aerospike-development-expr-vector-distance.md`:
+  similarity computed on the server as a filter or a read expression, which way each
+  metric ranks, what an unknown result does in a filter, a projection and a point read,
+  and matching the query vector's element type and dimension count.
+- **Top-K queries**, in `references/aerospike-development-query-top-k-ranking.md`:
+  order-by and top-k on a foreground query, order key types, what Top-K rejects,
+  timeouts and error 212, and the node limits behind error 22. A worked example,
+  `examples/aerospike-development-query-top-k-nearest-neighbor.md`, runs a hybrid
+  nearest-neighbor query in the Java SDK and Python SDK.
+- **AEL**, in `references/aerospike-development-expr-ael-text.md`: the server compiles
+  AEL text, so literal types must match the bins, missing bins need a guard, and
+  untrusted values go through the SDKs' prepared templates.
+- **The query optimizer**, in `references/aerospike-development-query-optimizer-index-selection.md`:
+  a Java SDK or Python SDK query with an AEL filter lets the server choose the index.
+  When no index fits, both SDKs fall back to a full scan by default, so queries that must
+  use an index should turn the fallback off.
+
+### Changed
+
+- **Java and Python code uses the SDKs.** The getting-started first examples, install
+  table and platform notes, and eight development examples are rewritten for the Java SDK
+  and Python SDK, with the legacy clients kept as labeled links. `client-source-of-truth`,
+  `model-client-api-choice` and the client best practices in `SKILL.md` state the
+  preference.
+- **The nesting limit counts the whole bin on 8.2.1**, in `cdt-nesting-depth-limit`,
+  empty collections included. A write that would leave a bin deeper than 64 levels fails
+  and leaves it unchanged, or does so silently under `POLICY_NO_FAIL`.
+- **Error 212 is back for long queries on 8.2.1**, in `policy-reuse-timeouts-retries`,
+  with how a query's deadline is set.
+- **The index rules point at the optimizer.** `query-sindex-by-access-path` adds the
+  optimizer step for SDK queries, and `query-secondary-index-discipline` says what
+  dropping an index does to them.
+- **`model-bin-cdt-multiple-records` sends List-of-floats embeddings to vector bins.**
+- **The getting-started blacklist** gains rows for "no vector type" and "queries cannot
+  be ordered", and `reference.md` notes the x86-64-v2 CPU minimum for 8.2.1 builds.
+- **Development rules reach the always-loaded `SKILL.md` as headings only.**
+  `aerospike-development` now declares `density: bare`, so each rule's one-line
+  instruction is read from its reference file, where the full rule already was. That
+  made room for the new rules: `SKILL.md` went from 4,990 tokens to 3,897, and ends this
+  release at 4,167.
+
 ## [1.2.0] — 2026-10-02
 
 Brings the skill up to date with Aerospike Database 8.2.0, for the parts that apply to
@@ -134,6 +187,7 @@ Renaming a rule file is a **minor** bump when the old path was never published, 
 **major** one when it was. The 1.1.0 renames are minor for that reason — 1.0.0 shipped
 `SKILL.md` alone, so no consumer could have depended on a reference path.
 
+[1.3.0]: https://github.com/aerospike/agent-skills/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/aerospike/agent-skills/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aerospike/agent-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/aerospike/agent-skills/releases/tag/v1.0.0

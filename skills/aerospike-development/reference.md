@@ -70,7 +70,7 @@ The pages above document the API. The client source lives on GitHub, in the `aer
 | Java (legacy) | [github.com/aerospike/aerospike-client-java](https://github.com/aerospike/aerospike-client-java) | Existing codebases already on it; new work uses the Java SDK |
 | Python (legacy) | [github.com/aerospike/aerospike-client-python](https://github.com/aerospike/aerospike-client-python) | Existing codebases already on it; new work uses the Python SDK |
 
-Java and Python each have two clients. The **Java SDK** and **Python SDK** are the current line and where new projects start; the older `aerospike-client-java` and `aerospike-client-python` remain supported for codebases already built on them, and are not the choice for new work.
+Java and Python each have two clients. The **Java SDK** and **Python SDK** are the current line, preferred over the legacy clients for full API access and better performance, and where new projects start; the older `aerospike-client-java` and `aerospike-client-python` remain supported for codebases already built on them, and are not the choice for new work.
 
 **Read the repository's `README.md` before generating code against a client.** Each carries an **`AI coding agent entry point`** section near the top, written by the client developers: the package and namespace to import, where the authoritative version lives in the source tree, the API reference URL, and a short "what to read, by task" table. `AGENTS.md` in the repository root is a one-line pointer to that section, not the content.
 

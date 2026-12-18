@@ -13,6 +13,7 @@ license: Apache-2.0
 metadata:
   last_verified: "2026-04-21"
   server_versions: "7.0+"
+  density: bare
 ---
 
 # Aerospike: application development
@@ -55,7 +56,7 @@ If the user asks an operational question (for example adding nodes or choosing r
 5. **Typed values:** Prefer explicit bin/value constructors over generic boxing when the API offers them.
 6. **Logging:** Encourage enabling client logging so cluster tend/thread issues surface early.
 7. **Direct node access:** The client must reach **every** node (not only seeds); there is **no** proxy in the data path. If advertised IPs are wrong for the app network, use server **access** / **alternate-access** addresses and the client policy for alternate services (see [client-direct-node-access.md](references/client-direct-node-access.md)).
-8. **Client source of truth:** Read the chosen client's repository README — its **`AI coding agent entry point`** section — before generating code against it, and take the API surface from there rather than from memory (see [client-source-of-truth.md](references/client-source-of-truth.md)).
+8. **Client source of truth:** Read the chosen client's repository README — its **`AI coding agent entry point`** section — before generating code against it, and take the API surface from there rather than from memory (see [client-source-of-truth.md](references/client-source-of-truth.md)). In Java and Python, prefer the Java SDK and Python SDK over the legacy clients for full API access and better performance.
 
 ## Common pitfalls
 
@@ -80,12 +81,12 @@ Modular rules and example walkthroughs live under [`references/`](references/REA
 | `client-` | Connection lifecycle, pools, warmup, tend, error-rate backoff, direct node reachability |
 | `policy-` | Timeouts/retries, client-level defaults, replica & AP/SC read modes, sendKey, commit level, generation/CAS, replace |
 | `cdt-` | Lists/maps, nesting (K-order, context), growth limits, server-side collection ops |
-| `expr-` | Filter/operation/path expressions vs heavier alternatives |
-| `query-` | Secondary indexes, [cardinality/cost](references/query-secondary-index-discipline.md), and [deriving index needs from access paths](references/query-sindex-by-access-path.md) |
+| `expr-` | Filter/operation/path expressions vs heavier alternatives; [AEL text](references/expr-ael-text.md); [vector distance](references/expr-vector-distance.md) for similarity |
+| `query-` | [SDK query optimizer](references/query-optimizer-index-selection.md); secondary indexes, [cardinality/cost](references/query-secondary-index-discipline.md), and [deriving index needs from access paths](references/query-sindex-by-access-path.md); [Top-K ranking](references/query-top-k-ranking.md) |
 | `batch-` | Many primary-key reads/writes; one key per batch entry, coalesce, batch `operate` |
 | `operate-` | `operate`: one record lock, mixed read/write, atomic multi-bin updates |
 | `single-` | Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE) |
-| `model-` | [Namespace and set](references/model-namespace-set-boundaries.md) boundaries; [flat bins vs CDTs vs multiple records](references/model-bin-cdt-multiple-records.md); keys, denormalization, access paths; [operate / batch / expressions](references/model-client-api-choice.md); record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY |
+| `model-` | [Namespace and set](references/model-namespace-set-boundaries.md) boundaries; [flat bins vs CDTs vs multiple records](references/model-bin-cdt-multiple-records.md); keys, denormalization, access paths; [operate / batch / expressions](references/model-client-api-choice.md); record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY; [vector bins](references/model-vector-bins.md) for embeddings |
 | `sec-` | TLS and access control on the client |
 
 Copy [`references/_template.md`](references/_template.md) when adding a rule; keep one concern per file and cite **`doc`** in frontmatter.

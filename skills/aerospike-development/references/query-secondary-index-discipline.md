@@ -5,7 +5,7 @@ tags: query, secondary-index, cardinality
 doc: https://aerospike.com/docs/develop/learn/queries/
 also:
   - https://aerospike.com/docs/database/learn/architecture/data-storage/secondary-index
-last_verified: 2026-10-01
+last_verified: 2026-12-17
 ---
 
 ## Design secondary indexes for query paths—not for every column
@@ -27,10 +27,12 @@ Indexes have memory and write-amplification cost. Wrong index choices yield larg
 **Avoid**
 
 - “Index everything” patterns carried over from relational databases
+- Dropping an index without checking the queries that use it: a Java SDK or Python SDK query with an AEL filter moves to another index or, by default, silently scans the set, and a query that names the index fails with `AS_ERR_SINDEX_NOT_FOUND` (201) or `AS_ERR_SINDEX_NOT_READABLE` (203); see [query-optimizer-index-selection.md](query-optimizer-index-selection.md)
 
 **See also**
 
 - [query-sindex-by-access-path.md](query-sindex-by-access-path.md) (order access paths, then add indexes)
+- [query-optimizer-index-selection.md](query-optimizer-index-selection.md) (index selection for SDK queries)
 - [policy-send-key.md](policy-send-key.md) (when query results must return stored user keys)
 - [model-access-paths-denormalization.md](model-access-paths-denormalization.md)
 - [single-record-operations.md](single-record-operations.md)

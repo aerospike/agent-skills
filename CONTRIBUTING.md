@@ -77,7 +77,7 @@ A rule file is compiled into [`compiled-skills/aerospike/SKILL.md`](compiled-ski
 
 `SKILL.md` is a **router**, not a manual. Per the [Agent Skills spec's progressive disclosure](https://agentskills.io/specification), it loads whenever the skill activates and should stay under 5,000 tokens; the rule files ship beside it in `references/` and are read only when a rule applies. So:
 
-1. **Tier 1 — `SKILL.md`.** Rules are grouped under a `###` heading naming their filename prefix, and each rule is a `####` heading plus **the first sentence of its `Rule`**. That is the instruction, and nothing else. Group order follows the skill's own prefix table, so the prefix you choose also decides where the rule appears.
+1. **Tier 1 — `SKILL.md`.** Rules are grouped under a `###` heading naming their filename prefix, and each rule is a `####` heading plus **the first sentence of its `Rule`**. That is the instruction, and nothing else. A skill that declares `bare` density ships the heading alone; see [Density](#density-how-much-of-a-rule-reaches-tier-1). Group order follows the skill's own prefix table, so the prefix you choose also decides where the rule appears.
 2. **Tier 2 — `references/<skill>-<rule>.md`.** The whole rule file, verbatim, including everything tier 1 omits.
 3. **Tier 3 — aerospike.com/docs**, reached from tier 2.
 
@@ -101,6 +101,8 @@ metadata:
 **`bare` removes a duplicate, not a fact.** The sentence it drops is the first sentence of `**Rule**`, and the whole rule file ships in `references/`—so the instruction stays reachable, it just costs a file read. Reach for it when a skill grows enough to push the artifact past the spec's 5,000-token recommendation; thinning the one large skill recovers nearly as much as thinning all of them.
 
 An unrecognised value fails the compile rather than falling back, so a typo cannot quietly change what ships.
+
+`aerospike-development` declares `bare`. At `imperative` its rules filled the artifact to 4,990 tokens, leaving no room for another rule; at `bare` the artifact is 3,897. A rule in that skill reaches `SKILL.md` as its heading alone, so **its `title` is the instruction an agent reads before deciding to open the file**. Write the title as the instruction, including the condition that triggers it ("Keep List and Map nesting within 64 levels"), not as a topic name ("CDT nesting"). The first sentence of `Rule` must still stand alone, because the reference file ships it and the skill can return to `imperative`. The coverage check only inspects what reaches `SKILL.md`, so for a `bare` skill it cannot catch a dangling colon: check that by eye.
 
 ### Section markers
 
@@ -145,6 +147,7 @@ Worked examples, all real:
 ### Before you open the PR
 
 - [ ] `Rule` opens with a standalone imperative—no colon introducing content that lives elsewhere
+- [ ] In a `bare` skill (`aerospike-development`), the `title` reads as the instruction, since it is all that reaches `SKILL.md`
 - [ ] Every claim an agent would act on is in `Rule`, `Prefer`, or `Avoid`
 - [ ] No tables and no prose paragraphs in `Prefer` / `Avoid`
 - [ ] `impact:` is set, and `doc:` points at the canonical Aerospike page

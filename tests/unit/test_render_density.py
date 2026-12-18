@@ -33,7 +33,21 @@ def skills():
 
 
 def test_density_defaults_to_imperative(skills):
+    for sk in skills:
+        (sk.skill_md_meta.get("metadata") or {}).pop("density", None)
     assert all(skill_density(sk) == "imperative" for sk in skills)
+
+
+def test_only_the_large_skill_declares_bare(skills):
+    """aerospike-development carries most of the rules, so it alone goes bare to
+    keep the router under the spec's 5,000-token recommendation. The small
+    skills keep their instructions in the router."""
+    declared = {sk.name: skill_density(sk) for sk in skills}
+    assert declared == {
+        "aerospike-getting-started": "imperative",
+        "aerospike-development": "bare",
+        "aerospike-data-modeling": "imperative",
+    }
 
 
 def test_an_unknown_density_raises_rather_than_falling_back(skills):

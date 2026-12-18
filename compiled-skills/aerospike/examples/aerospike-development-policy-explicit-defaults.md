@@ -1,39 +1,45 @@
-# Example: Explicit write defaults
+# Example: Explicit defaults in a derived behavior
 
 Related rules: [policy-reuse-timeouts-retries.md](../references/aerospike-development-policy-reuse-timeouts-retries.md)
 
 **All languages.** The linked documentation page carries this in tabbed examples, in the canonical tab order: **Java SDK, Python SDK, Rust, C#, Go, Node.js, C, Java (legacy), Python (legacy)**. Java, Python and C are on essentially every page, with Go, C# and Node.js close behind; **Java SDK, Python SDK and Rust are still rolling out** and are present on a minority of pages today. The snippets below are one or two languages for orientation — the documentation is the complete set, and the client's own repository is authoritative for its API surface ([client-source-of-truth.md](../references/aerospike-development-client-source-of-truth.md)).
 
-**Official sources:** [Policies](https://aerospike.com/docs/database/learn/policies/); per-call policy dicts follow the Python client’s policy fields as in [Create — Policies](https://aerospike.com/docs/develop/client/python/usage/atomic/create#policies) and [Read — Policies](https://aerospike.com/docs/develop/client/python/usage/atomic/read#policies).
+**Official sources:** [Behaviors — Custom behaviors](https://aerospike.com/docs/develop/client/sdk/concepts/behaviors#custom-behaviors), [Policies](https://aerospike.com/docs/database/learn/policies/)
 
-**Docs:** [Python client](https://aerospike.com/docs/develop/client/python)
+**Docs:** [Developer SDK](https://aerospike.com/docs/develop/client/sdk/)
 
-**Scenario:** Set default socket behavior and retries once at client configuration instead of per call.
+**Scenario:** Set timeouts and retries once, in a behavior the sessions use, instead of per call.
+
+Python SDK:
 
 ```python
-import aerospike
+from datetime import timedelta
 
-config = {
-    "hosts": [("127.0.0.1", 3000)],
-    "policies": {
-        "total_timeout": 1000,
-        "write": {
-            "socket_timeout": 500,
-            "max_retries": 2,
-            "sleep_between_retries": 10,
-        },
-        "read": {
-            "socket_timeout": 500,
-            "max_retries": 2,
-        },
-    },
-}
+from aerospike_sdk import Behavior
+from aerospike_sdk.policy import Settings
 
-client = aerospike.client(config).connect()
+app_defaults = Behavior.DEFAULT.derive_with_changes(
+    "app-defaults",
+    reads_point=Settings(
+        total_timeout=timedelta(seconds=1),
+        socket_timeout=timedelta(milliseconds=500),
+        max_retries=2,
+    ),
+    writes_point=Settings(
+        total_timeout=timedelta(seconds=1),
+        socket_timeout=timedelta(milliseconds=500),
+        retry_delay=timedelta(milliseconds=10),
+    ),
+    # Retry only writes that are safe to repeat; add, append and
+    # collection writes keep the default single attempt.
+    writes_retryable=Settings(max_retries=2),
+)
+
+session = cluster.create_session(app_defaults)  # cluster as in client-singleton.md
 ```
 
-Tune values for your SLA and network; treat defaults as a starting point, not universal constants.
+`reads_point` and `writes_point` cover single-record commands and leave batches and queries at their defaults; queries have no total timeout by default. A derived behavior's settings replace the parent's for the scopes they name, and within one behavior the per-shape settings apply after the retryability ones, so `max_retries` sits on `writes_retryable` rather than `writes_point`. Tune values for your SLA and network; treat defaults as a starting point, not universal constants.
 
-**Why:** Centralizing policy defaults keeps hot paths allocation-free and makes timeout/retry behavior auditable.
+**Why:** Centralizing defaults in a behavior keeps hot paths free of per-call policy objects and makes timeout and retry behavior auditable.
 
-**Other languages:** [Java policies](https://aerospike.com/docs/develop/client/java) (see client policy classes in your SDK version)
+**Legacy clients:** set the same defaults in the client's policy configuration: [Java (legacy)](https://aerospike.com/docs/develop/client/java) · [Python (legacy)](https://aerospike.com/docs/develop/client/python).

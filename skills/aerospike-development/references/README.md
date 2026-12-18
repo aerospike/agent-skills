@@ -6,14 +6,15 @@
 
 | File | Topic |
 |------|--------|
-| [cdt-list-append.md](../examples/cdt-list-append.md) | CDT list append (Java) |
-| [cdt-map-nested-vehicles.md](../examples/cdt-map-nested-vehicles.md) | Nested maps / vehicles (Java + Python) |
-| [client-singleton.md](../examples/client-singleton.md) | Singleton client (Python) |
-| [policy-explicit-defaults.md](../examples/policy-explicit-defaults.md) | Policy defaults (Python) |
+| [cdt-list-append.md](../examples/cdt-list-append.md) | CDT list append (Java SDK) |
+| [cdt-map-nested-vehicles.md](../examples/cdt-map-nested-vehicles.md) | Nested maps / vehicles (Java SDK + Python SDK) |
+| [client-singleton.md](../examples/client-singleton.md) | Singleton cluster (Python SDK) |
+| [policy-explicit-defaults.md](../examples/policy-explicit-defaults.md) | Defaults in a derived behavior (Python SDK) |
 | [batch-read-by-keys.md](../examples/batch-read-by-keys.md) | Batch reads (conceptual) |
-| [single-put-get.md](../examples/single-put-get.md) | Create/Read **links** + minimal Python/Java |
-| [batch-official-links.md](../examples/batch-official-links.md) | Batch **links** + minimal Python/Java |
-| [operate-mixed-read-write.md](../examples/operate-mixed-read-write.md) | `operate` mixed R/W (Java) |
+| [single-put-get.md](../examples/single-put-get.md) | Create/Read **links** + minimal Python SDK/Java SDK |
+| [batch-official-links.md](../examples/batch-official-links.md) | Batch **links** + minimal Python SDK/Java SDK |
+| [operate-mixed-read-write.md](../examples/operate-mixed-read-write.md) | `operate` mixed R/W (Java SDK) |
+| [query-top-k-nearest-neighbor.md](../examples/query-top-k-nearest-neighbor.md) | Top-K nearest neighbors over a vector bin (Java SDK + Python SDK) |
 
 TOC: [examples.md](../examples.md).
 
@@ -32,12 +33,12 @@ TOC: [examples.md](../examples.md).
 | `client-` | Singleton client, pools, warmup, tend, error-rate backoff, direct node reachability |
 | `policy-` | Policies: timeouts/retries, client defaults, replica & read modes, sendKey, commit level, generation/CAS, replace |
 | `cdt-` | Lists/maps, nesting, bounded growth, server-side collection ops |
-| `expr-` | Filter and operation expressions; compute-to-data |
-| `query-` | Queries, secondary indexes, cardinality, index choices from access paths |
+| `expr-` | Filter and operation expressions; compute-to-data; AEL text; vector distance |
+| `query-` | Queries, secondary indexes, cardinality, index choices from access paths, SDK query optimizer, Top-K ranking |
 | `batch-` | Batch reads/writes across keys; dedupe keys, `operate` per key |
 | `operate-` | `operate`: record lock, mixed read/write, bin-level atomicity |
 | `single-` | Single-record CRUD, TTL/void-time, NSUP/default-ttl, delete, durable deletes (EE) |
-| `model-` | Keys, namespace/set boundaries, flat bins vs CDT vs multiple records, denormalization, access paths, record size vs index and disk, hot keys, client API choice |
+| `model-` | Keys, namespace/set boundaries, flat bins vs CDT vs multiple records, denormalization, access paths, record size vs index and disk, hot keys, client API choice, vector bins for embeddings |
 | `sec-` | App-facing security (TLS, auth); not cluster ops |
 
 ## Rule files
@@ -75,6 +76,7 @@ TOC: [examples.md](../examples.md).
 - [model-client-api-choice.md](model-client-api-choice.md)
 - [model-record-size-hardware-efficiency.md](model-record-size-hardware-efficiency.md)
 - [model-hot-keys.md](model-hot-keys.md)
+- [model-vector-bins.md](model-vector-bins.md)
 
 ### cdt-
 
@@ -86,11 +88,15 @@ TOC: [examples.md](../examples.md).
 ### expr-
 
 - [expr-compute-to-data.md](expr-compute-to-data.md)
+- [expr-ael-text.md](expr-ael-text.md)
+- [expr-vector-distance.md](expr-vector-distance.md)
 
 ### query-
 
+- [query-optimizer-index-selection.md](query-optimizer-index-selection.md)
 - [query-secondary-index-discipline.md](query-secondary-index-discipline.md)
 - [query-sindex-by-access-path.md](query-sindex-by-access-path.md)
+- [query-top-k-ranking.md](query-top-k-ranking.md)
 
 ### batch-
 

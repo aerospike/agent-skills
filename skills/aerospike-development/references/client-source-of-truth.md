@@ -3,7 +3,7 @@ title: Read the client repository before generating code for it
 impact: HIGH
 tags: client, code-generation, sdk, api-surface, versions
 doc: https://aerospike.com/docs/develop/client
-last_verified: 2026-09-21
+last_verified: 2026-12-17
 ---
 
 ## Read the client repository before generating code for it
@@ -14,7 +14,7 @@ Open the chosen client's repository README before writing code against it, and t
 
 Generating correct client code needs two different sources, and neither substitutes for the other. The documentation defines the **operation** — what `append` does, what it returns, which arguments it takes, with the same operation shown in every supported language on its reference card. The client repository defines the **API surface** — the class and method names that express that operation in one client at one version. An agent that has only the first invents method signatures that do not exist; an agent that has only the second can call a method correctly and still use it for the wrong thing.
 
-The clients, all under `github.com/aerospike/`: `aerospike-client-java-sdk`, `aerospike-client-python-sdk`, `aerospike-client-rust`, `aerospike-client-csharp`, `aerospike-client-go`, `aerospike-client-nodejs`, `aerospike-client-c`, and the older `aerospike-client-java` / `aerospike-client-python`. Start new Java or Python work on the Java SDK or Python SDK; the older Java and Python clients are for codebases already built on them.
+The clients, all under `github.com/aerospike/`: `aerospike-client-java-sdk`, `aerospike-client-python-sdk`, `aerospike-client-rust`, `aerospike-client-csharp`, `aerospike-client-go`, `aerospike-client-nodejs`, `aerospike-client-c`, and the older `aerospike-client-java` / `aerospike-client-python`. Prefer the Java SDK over the legacy Java client, and the Python SDK over the legacy Python client, for full API access and better performance; the legacy clients remain for codebases already built on them.
 
 **Why**
 
@@ -29,7 +29,7 @@ The rollout is still in progress, so a repository may not carry the section yet.
 - The repository's **`AI coding agent entry point`** section as the first read when a client is chosen
 - The operation's **reference card** on aerospike.com for what the operation means and what it returns, alongside the repository for what to type
 - The version named in the client's own build file (for example `<Version>` in a `.csproj`) over a version recalled or inferred
-- The **Java SDK** or **Python SDK** for new work in those languages
+- The **Java SDK** over the legacy Java client and the **Python SDK** over the legacy Python client, for full API access and better performance
 
 **Avoid**
 
