@@ -14,5 +14,6 @@ Topic files live in [`references/`](references/README.md) with an `ex-` prefix; 
 | Official **create + read** (per-language links + minimal Python SDK/Java SDK) | [references/single-put-get.md](examples/single-put-get.md) |
 | Official **batch reads** (per-language links + minimal Python SDK/Java SDK) | [references/batch-official-links.md](examples/batch-official-links.md) |
 | **`operate`:** mixed read + write, one key (Java SDK) | [references/operate-mixed-read-write.md](examples/operate-mixed-read-write.md) |
+| Top-K nearest-neighbor query over a vector bin (Java SDK + Python SDK) | [references/query-top-k-nearest-neighbor.md](examples/query-top-k-nearest-neighbor.md) |
 
 For modular rules, see [references/README.md](references/README.md).

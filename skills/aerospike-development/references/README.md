@@ -14,6 +14,7 @@
 | [single-put-get.md](../examples/single-put-get.md) | Create/Read **links** + minimal Python SDK/Java SDK |
 | [batch-official-links.md](../examples/batch-official-links.md) | Batch **links** + minimal Python SDK/Java SDK |
 | [operate-mixed-read-write.md](../examples/operate-mixed-read-write.md) | `operate` mixed R/W (Java SDK) |
+| [query-top-k-nearest-neighbor.md](../examples/query-top-k-nearest-neighbor.md) | Top-K nearest neighbors over a vector bin (Java SDK + Python SDK) |
 
 TOC: [examples.md](../examples.md).
 

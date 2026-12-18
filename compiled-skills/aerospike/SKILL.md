@@ -89,7 +89,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - sec- -> TLS and access control on the client
 
 ### Worked examples
-- Runnable code for a task, in `examples/`: batch-official-links, batch-read-by-keys, cdt-list-append, cdt-map-nested-vehicles, client-singleton, operate-mixed-read-write, policy-explicit-defaults, single-put-get
+- Runnable code for a task, in `examples/`: batch-official-links, batch-read-by-keys, cdt-list-append, cdt-map-nested-vehicles, client-singleton, operate-mixed-read-write, policy-explicit-defaults, query-top-k-nearest-neighbor, single-put-get
 
 ### client-
 

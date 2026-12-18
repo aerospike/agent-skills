@@ -49,6 +49,7 @@ A record whose order key is missing, has another type, or was not produced by th
 
 **See also**
 
+- [query-top-k-nearest-neighbor.md](https://github.com/aerospike/agent-skills/blob/main/skills/aerospike-development/examples/query-top-k-nearest-neighbor.md) (worked example, Java SDK and Python SDK)
 - [expr-vector-distance.md](aerospike-development-expr-vector-distance.md)
 - [model-vector-bins.md](aerospike-development-model-vector-bins.md)
 - [query-secondary-index-discipline.md](aerospike-development-query-secondary-index-discipline.md)

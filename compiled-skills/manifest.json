@@ -7,7 +7,7 @@
     "skills/aerospike-data-modeling"
   ],
   "files": {
-    "compiled-skills/aerospike/SKILL.md": 19743,
+    "compiled-skills/aerospike/SKILL.md": 19773,
     "compiled-skills/aerospike/examples/aerospike-development-batch-official-links.md": 4133,
     "compiled-skills/aerospike/examples/aerospike-development-batch-read-by-keys.md": 2551,
     "compiled-skills/aerospike/examples/aerospike-development-cdt-list-append.md": 2360,
@@ -15,6 +15,7 @@
     "compiled-skills/aerospike/examples/aerospike-development-client-singleton.md": 2779,
     "compiled-skills/aerospike/examples/aerospike-development-operate-mixed-read-write.md": 3149,
     "compiled-skills/aerospike/examples/aerospike-development-policy-explicit-defaults.md": 2840,
+    "compiled-skills/aerospike/examples/aerospike-development-query-top-k-nearest-neighbor.md": 5228,
     "compiled-skills/aerospike/examples/aerospike-development-single-put-get.md": 4210,
     "compiled-skills/aerospike/references/aerospike-data-modeling-ex-guide-escalation.md": 2973,
     "compiled-skills/aerospike/references/aerospike-data-modeling-model-deliverables-schema-guide-summary.md": 3006,
@@ -53,7 +54,7 @@
     "compiled-skills/aerospike/references/aerospike-development-query-optimizer-index-selection.md": 5177,
     "compiled-skills/aerospike/references/aerospike-development-query-secondary-index-discipline.md": 2234,
     "compiled-skills/aerospike/references/aerospike-development-query-sindex-by-access-path.md": 3006,
-    "compiled-skills/aerospike/references/aerospike-development-query-top-k-ranking.md": 5461,
+    "compiled-skills/aerospike/references/aerospike-development-query-top-k-ranking.md": 5662,
     "compiled-skills/aerospike/references/aerospike-development-sec-client-tls-auth.md": 1059,
     "compiled-skills/aerospike/references/aerospike-development-single-delete-durable-deletes.md": 3436,
     "compiled-skills/aerospike/references/aerospike-development-single-record-operations.md": 2494,
