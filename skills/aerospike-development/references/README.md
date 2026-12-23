@@ -38,7 +38,7 @@ TOC: [examples.md](../examples.md).
 | `batch-` | Batch reads/writes across keys; dedupe keys, `operate` per key |
 | `operate-` | `operate`: record lock, mixed read/write, bin-level atomicity |
 | `single-` | Single-record CRUD, TTL/void-time, NSUP/default-ttl, delete, durable deletes (EE) |
-| `model-` | Keys, namespace/set boundaries, flat bins vs CDT vs multiple records, denormalization, access paths, record size vs index and disk, hot keys, client API choice, vector bins for embeddings |
+| `model-` | Keys, namespace/set boundaries, flat bins vs CDT vs multiple records, denormalization, access paths, record size vs index and disk, hot keys, client API choice, vector bins for embeddings, system limits |
 | `sec-` | App-facing security (TLS, auth); not cluster ops |
 
 ## Rule files
@@ -77,6 +77,7 @@ TOC: [examples.md](../examples.md).
 - [model-record-size-hardware-efficiency.md](model-record-size-hardware-efficiency.md)
 - [model-hot-keys.md](model-hot-keys.md)
 - [model-vector-bins.md](model-vector-bins.md)
+- [model-system-limits.md](model-system-limits.md) — names, keys and indexed values against the system limits page; the limits the server does not enforce or that fail silently
 
 ### cdt-
 
