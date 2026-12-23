@@ -24,7 +24,7 @@ model, see the `aerospike-development` skill.
 - [Transactions](https://aerospike.com/docs/database/learn/transactions) — multi-record transactions and their constraints
 - [Client matrix](https://aerospike.com/docs/develop/client-matrix) — client/server feature compatibility
 - [Configuration reference](https://aerospike.com/docs/database/reference/config) — namespace parameters and current defaults
-- [System limits](https://aerospike.com/docs/database/reference/limitations) — bin name length, bins per record, record size
+- [System limits](https://aerospike.com/docs/database/reference/limitations) — name lengths and allowed characters, bins per record, sets per namespace, secondary index value size, record size
 
 ## Out of scope
 

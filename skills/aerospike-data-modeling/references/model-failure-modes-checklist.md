@@ -5,7 +5,7 @@ tags: modeling, review, failure-modes, checklist, schema-review, design-time
 doc: https://aerospike.com/docs/develop/data-modeling/
 also:
   - https://aerospike.com/docs/develop/data-modeling/record-sizing
-last_verified: 2026-08-06
+last_verified: 2026-12-23
 ---
 
 ## Run the seven failure-mode detection tests against a drafted model
@@ -39,8 +39,15 @@ as well as speed.
 **4. Treating bins like columns.**
 *Detect:* look for bin counts that scale with data rather than with schema — a
 bin per tag, per day, per counter. Also flag any bin name truncated past
-readability. Bin names cap at 15 characters; start descriptive and abbreviate
-only on hitting the limit, keeping type-carrying suffixes intact.
+readability. Bin names cap at 15 bytes, so a multi-byte UTF-8 character uses
+more than one; start descriptive and abbreviate only on hitting the limit,
+keeping type-carrying suffixes intact. Check set, namespace and index names the
+same way against the
+[system limits](https://aerospike.com/docs/database/reference/limitations/)
+page: names should use only `a-z`, `A-Z`, `0-9`, `_`, `-` and `$`, and never be
+`null`, because the server accepts other names and some features and tools then
+break on them. Flag any set, bin or index count that grows with the data too;
+sets per namespace, bins per record and indexes per namespace are capped.
 
 **5. Normalizing instead of denormalizing.**
 *Detect:* find any read that must fetch a second record purely to assemble a
