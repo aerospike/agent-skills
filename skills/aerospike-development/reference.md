@@ -38,7 +38,7 @@ Hub: [Building with Aerospike](https://aerospike.com/docs/develop/learn)
 | Data model | [Data model](https://aerospike.com/docs/database/learn/architecture/data-storage/data-model) |
 | Primary index | [Primary index](https://aerospike.com/docs/database/learn/architecture/data-storage/primary-index) |
 | Secondary index | [Secondary index](https://aerospike.com/docs/database/learn/architecture/data-storage/secondary-index) |
-| System limits | [System limits and thresholds](https://aerospike.com/docs/database/reference/limitations/) — name lengths and allowed characters, key types and size, bins per record, sets and indexes per namespace, secondary index value size |
+| System limits | [System limits and thresholds](https://aerospike.com/docs/database/reference/limitations/) — name lengths and disallowed characters, key types and size, bins per record, sets and indexes per namespace, secondary index value size |
 | Client architecture | [Client architecture](https://aerospike.com/docs/database/learn/architecture/clients) |
 | Durable deletes (tombstones, EE) | [Durable deletes](https://aerospike.com/docs/database/learn/architecture/durable-deletes) |
 

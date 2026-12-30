@@ -6,20 +6,20 @@ doc: https://aerospike.com/docs/database/reference/limitations/
 also:
   - https://aerospike.com/docs/database/reference/config/#namespace__max-record-size
   - https://aerospike.com/docs/database/reference/logs/#sindex__1896135965
-last_verified: 2026-12-23
+last_verified: 2026-12-29
 ---
 
 ## Check names, keys and indexed values against the system limits page before finalizing a schema
 
 **Rule**
 
-Check every namespace, set, bin and secondary index name, every primary key type, and every bin you will put a secondary index on against the [system limits](https://aerospike.com/docs/database/reference/limitations/) page before the schema is finalized, because the server rejects only some violations: others are conventions it never checks, and some fail without any error.
+Check every set, bin, secondary index, user and role name, every primary key type, and every bin you will put a secondary index on against the [system limits](https://aerospike.com/docs/database/reference/limitations/) page before the schema is finalized, because the server rejects only some violations: it accepts names that later make a command act on another object, and some limits fail without any error. In the application, validate any name, key or indexed value that is built at run time, such as a set name made from a tenant ID, before the first client call that uses it. Namespace names are defined in the server configuration file, not through a client, so check them there.
 
 **Why**
 
 The limits fall into three groups, and only the last one produces an error the application sees.
 
-*Not enforced.* Bin, set, namespace, secondary index, user and role names should use only `a-z`, `A-Z`, `0-9`, `_`, `-` and `$`, and none should be `null`. The server does not check this, so a name outside that set is accepted, and some features and tools then break on it, long after the data is written.
+*Not enforced.* Each kind of name has its own list of characters it can't contain, and neither the server nor the clients check it. A name that breaks its list can act on the wrong object, or do nothing and report success. `truncate` of the set `a;b` empties the set `a`. A secondary index on a set or bin with a pipe in its name is reported as created, but it isn't, and the same goes for a user or role with a pipe. [Characters in names](https://aerospike.com/docs/database/reference/limitations/#characters-in-names) says what each character does. Other characters are allowed, so a set named `orders.2026` is valid.
 
 *Silent.* A string or blob value longer than the secondary index size limit is still written, but it is left out of the index, and the only sign is a WARNING in the server log. A query on that index then misses the record and returns no error. A query whose string or blob predicate is over the same limit fails with error 4 (`AEROSPIKE_ERR_REQUEST_INVALID`). The generation counter also wraps, at a different value in AP and SC namespaces; see [policy-generation-cas.md](policy-generation-cas.md).
 
@@ -27,7 +27,11 @@ The limits fall into three groups, and only the last one produces an error the a
 
 **Prefer**
 
-- Names that use only `a-z`, `A-Z`, `0-9`, `_`, `-` and `$`, and no name `null`, for bins, sets, namespaces, secondary indexes, users and roles
+- Set and bin names without `:`, `;`, `,`, `|` or control characters such as tabs and line breaks
+- Secondary index names without `:`, `;` or control characters
+- User and role names without `|`
+- Namespace names, in the server configuration file, without `:`, `;`, `|`, `/`, `}`, `#` or a space
+- For names built at run time, one validation function in the application that checks the list for that kind of name, the reserved word `null` and the length in UTF-8 bytes, and returns an error instead of replacing characters, which can turn two names into one
 - Measuring each name in UTF-8 bytes and reading the current maximum for it from the limits page
 - Before indexing a string or blob bin, confirming its values stay under the page's secondary index size limit, and checking the server log for the WARNING when an index query misses records that were written successfully
 - Primary keys that are strings, integers or bytes, sized for the smallest key limit among the clients that will read them
@@ -37,7 +41,9 @@ The limits fall into three groups, and only the last one produces an error the a
 **Avoid**
 
 - Quoting a limit from memory instead of reading it from the page
-- Assuming the server rejected an invalid name or an oversized indexed value because the write succeeded
+- Any name that contains the reserved word `null`
+- Limiting names to letters, digits, `_`, `-` and `$`; the page has no such rule, and it rejects names that work
+- Assuming that a name is valid, or that a value is in the secondary index, because the client call succeeded
 - Counting characters instead of bytes when checking a name length
 - A set, bin or secondary index per tenant, tag or day, which grows a capped count with the data; use a collection bin or more records instead, per [model-bin-cdt-multiple-records.md](model-bin-cdt-multiple-records.md)
 

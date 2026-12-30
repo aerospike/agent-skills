@@ -19,16 +19,16 @@ than an API — see [What a version means here](#what-a-version-means-here).
   names, primary keys and secondary-indexed bins against the official
   [system limits](https://aerospike.com/docs/database/reference/limitations/) page before
   a schema is fixed. The rule quotes only what the server does not enforce or what fails
-  silently: the allowed name characters, the reserved word `null`, and string or blob
-  values over the index size limit, which are written but left out of the index with
-  only a server-log WARNING. Every version-dependent number is read from the page. A
+  silently: the characters each kind of name can't contain, the reserved word `null`,
+  and string or blob values over the index size limit, which are written but left out
+  of the index with only a server-log WARNING. Every version-dependent number is read from the page. A
   matching row is added to the development common pitfalls.
 
 ### Changed
 
 - **Failure-mode check #4 covers more than bin names**, in `model-failure-modes-checklist`:
-  set, namespace and index names are checked against the limits page too, and set, bin
-  or index counts that grow with the data are flagged.
+  bin, set and index names are checked for the characters the limits page rules out, and
+  set, bin or index counts that grow with the data are flagged.
 
 ### Fixed
 
