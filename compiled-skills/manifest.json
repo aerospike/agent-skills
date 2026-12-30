@@ -7,7 +7,7 @@
     "skills/aerospike-data-modeling"
   ],
   "files": {
-    "compiled-skills/aerospike/SKILL.md": 20236,
+    "compiled-skills/aerospike/SKILL.md": 20244,
     "compiled-skills/aerospike/examples/aerospike-development-batch-official-links.md": 4133,
     "compiled-skills/aerospike/examples/aerospike-development-batch-read-by-keys.md": 2551,
     "compiled-skills/aerospike/examples/aerospike-development-cdt-list-append.md": 2360,
@@ -41,7 +41,7 @@
     "compiled-skills/aerospike/references/aerospike-development-model-hot-keys.md": 3023,
     "compiled-skills/aerospike/references/aerospike-development-model-namespace-set-boundaries.md": 3290,
     "compiled-skills/aerospike/references/aerospike-development-model-record-size-hardware-efficiency.md": 7511,
-    "compiled-skills/aerospike/references/aerospike-development-model-system-limits.md": 5640,
+    "compiled-skills/aerospike/references/aerospike-development-model-system-limits.md": 6108,
     "compiled-skills/aerospike/references/aerospike-development-model-vector-bins.md": 4970,
     "compiled-skills/aerospike/references/aerospike-development-operate-atomicity.md": 1530,
     "compiled-skills/aerospike/references/aerospike-development-operate-record-lock-read-write.md": 2866,

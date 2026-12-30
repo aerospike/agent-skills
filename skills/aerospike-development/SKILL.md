@@ -70,7 +70,7 @@ If the user asks an operational question (for example adding nodes or choosing r
 | Shortening TTL on updates | Avoid reducing void-time casually; can contribute to record resurrection after cold restart; see [single-ttl-expiration-retention.md](references/single-ttl-expiration-retention.md) |
 | Batch returns without error but some keys failed | Check **per-key / per-operation** result codes; overall success ≠ every sub-operation succeeded; see [batch-parallel-key-operations.md](references/batch-parallel-key-operations.md) |
 | Same key repeated in one batch | Can add latency, **contention on that key**, **`KEY_BUSY`**, hot-key symptoms; coalesce (**one** entry per key); multiple ops per key → batch **`operate`**; see [batch-parallel-key-operations.md](references/batch-parallel-key-operations.md) |
-| Secondary-index query misses records that were written successfully | A string or blob value over the index size limit is written but left out of the index, with only a server-log WARNING; check names, keys and indexed values against the limits page; see [model-system-limits.md](references/model-system-limits.md) |
+| Indexing string or blob values over the secondary index size limit | The value is written but left out of the index, with only a server-log WARNING, and a query predicate over the limit returns error 4; keep indexed values under the limit on the limits page; see [model-system-limits.md](references/model-system-limits.md) |
 | Lua UDF for simple math/filters | Prefer operation/filter expressions; see [expr-compute-to-data.md](references/expr-compute-to-data.md) |
 
 ## Rule set
