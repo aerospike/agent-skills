@@ -35,4 +35,5 @@ Namespace configuration binds deeply to how records expire, how the namespace is
 
 - [model-access-paths-denormalization.md](aerospike-development-model-access-paths-denormalization.md) (namespace, set, and key in one path)
 - [query-secondary-index-discipline.md](aerospike-development-query-secondary-index-discipline.md) (index scope and cost)
+- [model-system-limits.md](aerospike-development-model-system-limits.md) (characters in set and namespace names, sets per namespace)
 - [reference.md](https://github.com/aerospike/agent-skills/blob/main/skills/aerospike-development/reference.md) (official map toward Operations and server configuration)
