@@ -6,7 +6,7 @@ doc: https://aerospike.com/docs/database/reference/limitations/
 also:
   - https://aerospike.com/docs/database/reference/config/#namespace__max-record-size
   - https://aerospike.com/docs/database/reference/logs/#sindex__1896135965
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 ---
 
 ## Check names, keys and indexed values against the system limits page before finalizing a schema
@@ -41,7 +41,7 @@ The limits fall into three groups, and only the last one produces an error the a
 **Avoid**
 
 - Quoting a limit from memory instead of reading it from the page
-- Any name that contains the reserved word `null`
+- Any name that is the reserved word `null`. The match is exact and case-sensitive: info output such as the secondary index list prints `null` for a missing set or bin, so a set or bin with that name can't be told apart from none. Names that only contain the letters, such as `annulled`, are fine
 - Limiting names to letters, digits, `_`, `-` and `$`; the page has no such rule, and it rejects names that work
 - Assuming that a name is valid, or that a value is in the secondary index, because the client call succeeded
 - Counting characters instead of bytes when checking a name length
