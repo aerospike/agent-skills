@@ -13,6 +13,28 @@ than an API — see [What a version means here](#what-a-version-means-here).
 
 ## [Unreleased]
 
+### Added
+
+- **System limits**, in `references/aerospike-development-model-system-limits.md`: check
+  names, primary keys and secondary-indexed bins against the official
+  [system limits](https://aerospike.com/docs/database/reference/limitations/) page before
+  a schema is fixed. The rule quotes only what the server does not enforce or what fails
+  silently: the characters each kind of name can't contain, the reserved word `null`,
+  and string or blob values over the index size limit, which are written but left out
+  of the index with only a server-log WARNING. Every version-dependent number is read from the page. A
+  matching row is added to the development common pitfalls.
+
+### Changed
+
+- **Failure-mode check #4 covers more than bin names**, in `model-failure-modes-checklist`:
+  bin, set and index names are checked for the characters the limits page rules out, and
+  set, bin or index counts that grow with the data are flagged.
+
+### Fixed
+
+- **Bin names cap at 15 bytes, not 15 characters**, in `model-failure-modes-checklist`;
+  a multi-byte UTF-8 character uses more than one.
+
 ## [1.3.0] — 2026-12-17
 
 Brings the skill up to date with Aerospike Database 8.2.1, and with the Java SDK and

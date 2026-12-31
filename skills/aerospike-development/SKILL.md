@@ -70,6 +70,7 @@ If the user asks an operational question (for example adding nodes or choosing r
 | Shortening TTL on updates | Avoid reducing void-time casually; can contribute to record resurrection after cold restart; see [single-ttl-expiration-retention.md](references/single-ttl-expiration-retention.md) |
 | Batch returns without error but some keys failed | Check **per-key / per-operation** result codes; overall success ≠ every sub-operation succeeded; see [batch-parallel-key-operations.md](references/batch-parallel-key-operations.md) |
 | Same key repeated in one batch | Can add latency, **contention on that key**, **`KEY_BUSY`**, hot-key symptoms; coalesce (**one** entry per key); multiple ops per key → batch **`operate`**; see [batch-parallel-key-operations.md](references/batch-parallel-key-operations.md) |
+| Indexing string or blob values over the secondary index size limit | The value is written but left out of the index, with only a server-log WARNING, and a query predicate over the limit returns error 4; keep indexed values under the limit on the limits page; see [model-system-limits.md](references/model-system-limits.md) |
 | Lua UDF for simple math/filters | Prefer operation/filter expressions; see [expr-compute-to-data.md](references/expr-compute-to-data.md) |
 
 ## Rule set
@@ -86,7 +87,7 @@ Modular rules and example walkthroughs live under [`references/`](references/REA
 | `batch-` | Many primary-key reads/writes; one key per batch entry, coalesce, batch `operate` |
 | `operate-` | `operate`: one record lock, mixed read/write, atomic multi-bin updates |
 | `single-` | Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE) |
-| `model-` | [Namespace and set](references/model-namespace-set-boundaries.md) boundaries; [flat bins vs CDTs vs multiple records](references/model-bin-cdt-multiple-records.md); keys, denormalization, access paths; [operate / batch / expressions](references/model-client-api-choice.md); record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY; [vector bins](references/model-vector-bins.md) for embeddings |
+| `model-` | [Namespace and set](references/model-namespace-set-boundaries.md) boundaries; [flat bins vs CDTs vs multiple records](references/model-bin-cdt-multiple-records.md); keys, denormalization, access paths; [operate / batch / expressions](references/model-client-api-choice.md); record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY; [vector bins](references/model-vector-bins.md) for embeddings; [system limits](references/model-system-limits.md) for names, keys and indexed values |
 | `sec-` | TLS and access control on the client |
 
 Copy [`references/_template.md`](references/_template.md) when adding a rule; keep one concern per file and cite **`doc`** in frontmatter.

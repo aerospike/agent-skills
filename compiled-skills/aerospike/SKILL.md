@@ -74,6 +74,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - Shortening TTL on updates -> Avoid reducing void-time casually; can contribute to record resurrection after cold restart; see single-ttl-expiration-retention.md
 - Batch returns without error but some keys failed -> Check per-key / per-operation result codes; overall success ≠ every sub-operation succeeded; see batch-parallel-key-operations.md
 - Same key repeated in one batch -> Can add latency, contention on that key, KEY_BUSY, hot-key symptoms; coalesce (one entry per key); multiple ops per key → batch operate; see batch-parallel-key-operations.md
+- Indexing string or blob values over the secondary index size limit -> The value is written but left out of the index, with only a server-log WARNING, and a query predicate over the limit returns error 4; keep indexed values under the limit on the limits page; see model-system-limits.md
 - Lua UDF for simple math/filters -> Prefer operation/filter expressions; see expr-compute-to-data.md
 
 ### Rule set
@@ -85,7 +86,7 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 - batch- -> Many primary-key reads/writes; one key per batch entry, coalesce, batch operate
 - operate- -> operate: one record lock, mixed read/write, atomic multi-bin updates
 - single- -> Whole-record vs partial/bin operations; TTL void-time and NSUP/default-ttl; delete and durable deletes (EE)
-- model- -> Namespace and set boundaries; flat bins vs CDTs vs multiple records; keys, denormalization, access paths; operate / batch / expressions; record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY; vector bins for embeddings
+- model- -> Namespace and set boundaries; flat bins vs CDTs vs multiple records; keys, denormalization, access paths; operate / batch / expressions; record size vs index RAM and disk; hot keys and error 14 / KEY_BUSY; vector bins for embeddings; system limits for names, keys and indexed values
 - sec- -> TLS and access control on the client
 
 ### Worked examples
@@ -180,6 +181,8 @@ _Auto-generated from `skills/aerospike-getting-started`, `skills/aerospike-devel
 #### model-namespace-set-boundaries — Draw namespace and set boundaries for retention, security, and operations [HIGH]
 
 #### model-record-size-hardware-efficiency — Size records for primary-index overhead and disk bandwidth [HIGH]
+
+#### model-system-limits — Check names, keys and indexed values against the system limits page before finalizing a schema [HIGH]
 
 #### model-vector-bins — Store embeddings in a vector bin on Database 8.2.1 and later [HIGH]
 
